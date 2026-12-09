@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>平行宇宙的我｜大一生存測驗</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#23211d;--mute:#6f6b62;--line:#e3dfd5;--acc:#2f6f5e;--accbg:#e1f0ea;--warn:#b5532f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#181a19;--card:#232625;--ink:#ece9e1;--mute:#a09c92;--line:#34383a;--acc:#6fc4a8;--accbg:#27403a;--warn:#e0875f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#181a19;--card:#232625;--ink:#ece9e1;--mute:#a09c92;--line:#34383a;--acc:#6fc4a8;--accbg:#27403a;--warn:#e0875f;color-scheme:dark}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.6}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:24px;margin:8px 0 4px}h2{font-size:19px;margin:18px 0 8px}
+.sub{color:var(--mute);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
+input,select,textarea{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:11px 16px}
+button.p{background:var(--acc);color:var(--bg);border-color:var(--acc);font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+.opt{display:block;width:100%;text-align:left;margin:9px 0;padding:14px}
+.opt:active,.opt:hover{border-color:var(--acc);background:var(--accbg)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:6px 0 14px}.bar i{display:block;height:100%;background:var(--acc)}
+.tabs{display:flex;gap:8px;margin:8px 0}.tabs button.on{background:var(--accbg);border-color:var(--acc)}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;background:var(--line)}
+.chip.ok{background:var(--accbg);color:var(--acc)}.chip.no{color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+.scroll{overflow-x:auto}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stats div{background:var(--bg);border-radius:10px;padding:10px;text-align:center}.stats b{display:block;font-size:24px}
+.row{display:flex;align-items:center;gap:8px;margin:6px 0}.row span:first-child{width:64px;font-size:14px}.row .bar{flex:1;margin:0}
+.note{font-size:13px;color:var(--mute)}
+.ctl{display:flex;align-items:center;gap:10px;margin:10px 0}.ctl span{width:72px}.ctl input[type=range]{flex:1;padding:0}.ctl b{width:22px;text-align:right}
+.chat{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:14px 0;overflow:hidden}
+.chead{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.av{width:38px;height:38px;border-radius:50%;background:var(--accbg);display:flex;align-items:center;justify-content:center;font-size:20px}
+.feed{display:flex;flex-direction:column;gap:6px;padding:14px;min-height:150px}
+.msg{max-width:78%;padding:9px 14px;border-radius:20px;word-break:break-word;animation:pop .2s ease}
+.msg.them{align-self:flex-start;background:var(--line)}
+.msg.me{align-self:flex-end;background:linear-gradient(135deg,#7a5af8,#d6409f);color:#fff}
+.msg.typing{display:flex;gap:4px;padding:13px 16px}.typing i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:bl 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.replies{padding:6px 14px 14px}.replies .opt{border-radius:18px;padding:11px 14px;margin:7px 0}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}@keyframes bl{50%{opacity:.25}}
+.story{background:#f3eafd;border:1px solid #d9c3f7;border-radius:14px;padding:12px 14px;margin:12px 0}
+.story p{margin:6px 0;color:#2a2233}.story b{color:#6d2fc4}.story .note{color:#6b5a80}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .story{background:#2a2038;border-color:#4a3a66}:root:not([data-theme="light"]) .story p{color:#ece9e1}:root:not([data-theme="light"]) .story b{color:#c9a2ff}:root:not([data-theme="light"]) .story .note{color:#a89bb8}}
+.chat{background:#fff;color:#111}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chat{background:#111;color:#f3f3f3}}
+.chead{gap:10px}.bk{font-size:22px}.chead .note{color:#8a8a8a}
+.ts{align-self:center;font-size:12px;color:#8a8a8a;margin:2px 0 8px}
+.mrow{display:flex;align-items:flex-end;gap:8px}.sp{width:30px;flex:none}.av.sm{width:30px;height:30px;font-size:16px;flex:none;background:#eadcf9}
+.msg.them{background:#efefef;color:#111;border-radius:22px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .msg.them{background:#2b2b2e;color:#f3f3f3}}
+.msg.me{background:linear-gradient(180deg,#9a3fe3,#6a3ff0);color:#fff;border-radius:22px}
+.typing i{background:#999}
+.replies .opt{background:transparent;border:1.5px solid #8a3fe6;color:#7a2fd6;border-radius:22px}
+.replies .opt:hover,.replies .opt:active{background:#f3eafd}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .replies .opt{color:#c9a2ff;border-color:#9a63e6}:root:not([data-theme="light"]) .replies .opt:hover{background:#2a2038}}
+.replies .note{text-align:center}
+.inp{display:flex;align-items:center;gap:10px;margin:0 12px 12px;padding:8px 14px 8px 8px;border-radius:26px;background:#efefef;color:#8a8a8a;font-size:15px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .inp{background:#2b2b2e}}
+.cam{width:36px;height:36px;border-radius:50%;background:#5b5ff2;display:flex;align-items:center;justify-content:center;font-size:17px}
+button.sm{padding:4px 10px;font-size:13px}.del{color:var(--warn);border-color:var(--warn)}
+.danger{color:var(--warn);border-color:var(--warn)}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body><div class="wrap" id="app"></div>
+<script>
+// 【沒設定也能玩】網址不是 https 開頭時,會進入「示範模式」:資料只存在這台瀏覽器,後台密碼是 1234。
+// 要讓全班資料集中到你的 Google 試算表時,部署 Apps Script 後把「網頁應用程式網址」貼在下面(結尾是 /exec)
+const API_URL="https://script.google.com/macros/s/AKfycbyQixPOjU0FxbSRCax72aQVBWlytefQHxFLzbdTUiEAh3WS8J_8-5cAGQHMDJsdVxq7eg/exec";
+// 選填:你的 Google 試算表網址,後台會多一個「開啟試算表」按鈕
+const SHEET_URL="";
+
+// 共用資料:題目、類型、小工具
+const TYPES={
+S:{n:"穩穩錨定型",e:"🪨",d:"你傾向先顧好自己的節奏,再決定要把力氣放去哪。",
+ st:"很清楚自己的界線與需求,不容易被情緒或氣氛推著走,長期下來體力與心情都比較穩。",
+ bl:"有時會被誤會成冷淡或不合群;太習慣自己扛,可能錯過需要別人的時刻。",
+ pr:"本週挑一個你平常會婉拒的邀請,試試看「只參加一小段」,觀察自己的感受。",
+ rq:"你保護自己的時候,有沒有哪一次其實是害怕被拒絕?"},
+R:{n:"關係探險型",e:"🧭",d:"你願意為了人與機會往前走一步,即使需要多花一點力氣。",
+ st:"主動、好奇、容易建立連結,新環境裡的人脈與資訊會成長得很快。",
+ bl:"可能把行程塞太滿,等到累了才發現自己的需求被排在最後。",
+ pr:"本週在答應邀請之前,先停三秒問自己:「我現在的電量大約是幾格?」",
+ rq:"哪一次你答應了別人,事後卻覺得有點耗盡?當時你在擔心什麼?"},
+B:{n:"折衷調度型",e:"⚖️",d:"你習慣找出一個大家都勉強過得去的平衡點。",
+ st:"彈性高、善於協商,在衝突或兩難裡不容易走極端,身邊的人通常覺得跟你相處很安心。",
+ bl:"有時折衷久了,會分不清自己真正想要的是什麼;也可能因為不想選邊而延後重要的決定。",
+ pr:"本週挑一件小事,不折衷,直接說出你「真正的第一選擇」。",
+ rq:"如果沒有任何人會失望,你其實會選哪一個選項?"},
+T:{n:"責任扛起型",e:"🏔️",d:"你會先看見別人與團體的需要,把承諾放在前面。",
+ st:"可靠、有擔當,組員與朋友在需要時會想到你,你也很能把事情做完。",
+ bl:"容易把別人的責任也攬到自己身上,疲累時不太說出口,久了可能默默累積情緒。",
+ pr:"本週練習一次「請求幫忙」或「說不」,只要一次就好,並記錄對方的反應。",
+ rq:"你扛起這些事的時候,有人問過你累不累嗎?你希望他們怎麼問?"}};
+const QS=[
+{b:"開學第五週。你和阿哲他們四人同一組做通識課報告,後天中午要交。你自己的部分已經做完了,但阿哲負責的最後一段還沒寫。你明天有兩堂課,今晚原本打算十一點睡。",c:"👦",n:"阿哲",sub:"組員群組 · 小組報告",m:["欸欸欸報告後天就要交了欸","我昨天通宵都沒睡 但我那段還是沒寫完😭","你那邊進度ok嗎"],
+ o:[["S","我的寫完了欸。你那段我沒辦法幫,今天真的要早點睡😭"],["R","你還好嗎🥲 先跟我說你卡在哪啦,要不要開語音一起想?"],["B","那剩下的我們分一下?最急的我幫你,其他你明天補"],["T","好啦你把檔案丟給我,我今晚幫你補完,你先去睡"]]},
+{b:"你和小宇是新室友,相處三週,沒吵過架。你明天早八有小考,已經躺在床上,小宇的電腦螢幕還亮著。",c:"🎮",n:"小宇(室友)",sub:"宿舍 · 凌晨 12:20",m:["你睡了嗎","我剛打完團戰 哈哈","對了,你最近好像都很早睡?會不會吵到你啊"],
+ o:[["S","有點吵,我早八想睡好,十二點後可以安靜一點嗎?"],["R","還好啦,不過我們聊聊彼此的作息吧,互相配合一下"],["B","有時候有點吵,我戴耳塞、你也戴耳機,先試幾天?"],["T","還好,是我睡得淺,你不用調整,我自己想辦法"]]},
+{b:"小芸是你高中最好的朋友,現在在外縣市念大學。你這週要交學長專案的初稿,精力大概只剩平常的一半。",c:"🌧️",n:"小芸(高中好友)",sub:"私訊 · 晚上 9:41",m:["欸你最近有空嗎","我跟他分手了,整個人好亂","你這週不是還有學長的專案嗎⋯我是不是不該找你"],
+ o:[["S","我這週真的有點撐,週末我一定好好陪你,可以嗎?"],["R","來找我!我們出去走走吃點東西,新朋友也可以一起"],["B","我今晚先打給你聊一小時,週末再見面好好聊"],["T","你比較重要,我去跟學長說這週專案我先不參加"]]},
+{b:"你剛加入的社團下週辦迎新,這位學長之前很照顧你。接待要排週二、週四兩個晚上,都會忙到九點多,而週三你有期中小考。",c:"🎓",n:"社團學長",sub:"私訊 · 下午 4:05",m:["學弟妹,下週迎新要有人負責接待,我第一個想到你","要抓兩個晚上,不過會認識超多人","你可以嗎?"],
+ o:[["S","謝謝學長想到我,不過這學期我想先顧好課業,這次先婉拒"],["R","好啊!我很想多認識大家,算我一份"],["B","我可以排一個晚上,另一晚可以換別人嗎?"],["T","可以,我先確認還有誰缺人手,不夠的我多幫一點"]]},
+{b:"你和小凱是在這堂必修課認識的,常一起坐後排。剛下課,教授那段你也只聽懂一半,而下午你還有另一堂課要趕。",c:"📚",n:"小凱(同學)",sub:"私訊 · 下課後",m:["欸剛剛教授講那段你聽得懂嗎","我完全沒懂⋯但又不敢問","要不要等等去問助教?"],
+ o:[["S","我回去先自己看書,真的不懂再問"],["R","走,現在就去問!說不定很多人也想知道"],["B","我們先看講義整理出問題,再一起去問"],["T","我去問就好,你把你的疑問也傳給我,我一起帶過去"]]},
+{b:"週六系上有迎新烤肉,你認識的人還不多。回家要坐兩小時的車,你上週已經沒回去了,這週身體有點累。",c:"🏠",n:"媽媽",sub:"私訊 · 週四晚上",m:["吃飯了嗎?","這週要不要回家?爸爸說想你","不過你如果忙就不用勉強喔"],
+ o:[["S","這週不回去,我想留在宿舍休息,下週一定回"],["R","我這週想留下認識新朋友,我們週日視訊好不好?"],["B","我週六晚上回去,週日下午就回學校"],["T","好,我回去,學校那邊的活動我再想辦法補"]]}];
+const AL=[["study","學習成長"],["social","人際連結"],["rest","休息照顧"],["duty","責任承諾"]];
+const TM=["昨天 晚上 9:12","今天 凌晨 12:20","今天 晚上 9:41","今天 下午 4:05","今天 上午 11:52","週四 晚上 8:30"];
+function h(t,a,...c){const e=document.createElement(t);for(const k in(a||{})){if(k==="on")for(const ev in a.on)e.addEventListener(ev,a.on[ev]);else if(k==="cls")e.className=a[k];else if(k==="value")e.value=a[k];else e.setAttribute(k,a[k])}c.flat().forEach(x=>{if(x!=null)e.append(x.nodeType?x:document.createTextNode(x))});return e}
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function calcType(ans){const c={S:0,R:0,B:0,T:0};ans.forEach(x=>c[x]++);const m=Math.max(...Object.values(c));const top=Object.keys(c).filter(k=>c[k]===m);return top.length>1?(top.includes("B")?"B":top[0]):top[0]}
+function mount(...n){document.getElementById("app").replaceChildren(...n)}
+const LOCAL=!/^https:/.test(API_URL);
+async function api(body){if(LOCAL)return localApi(body);const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)});return r.json()}
+function localApi(b){let rows=[];try{rows=JSON.parse(localStorage.getItem("sel_local")||"[]")}catch(e){}
+ const put=()=>{try{localStorage.setItem("sel_local",JSON.stringify(rows))}catch(e){}};
+ const sid=String(b.sid||(b.row&&b.row.sid)||""),i=rows.findIndex(r=>String(r.sid)===sid);
+ if(b.a==="get")return{ok:true,row:i>=0?rows[i]:null};
+ if(b.a==="save"){const r=b.row,al=r.alloc||{},ans=String(r.answers||""),done=r.status==="done",f=x=>typeof x==="number"?new Date(x).toLocaleString("zh-TW"):(x||"");
+  const o={sid:String(r.sid),dept:r.dept,name:r.name,status:r.status,type:r.type||"",typeName:r.type?TYPES[r.type].n:"",progress:done?ans.length+1:ans.length,answers:ans,study:done?al.study:"",social:done?al.social:"",rest:done?al.rest:"",duty:done?al.duty:"",startedAt:f(r.startedAt),doneAt:f(r.doneAt)};
+  if(i>=0)rows[i]=o;else rows.push(o);put();return{ok:true}}
+ if(b.a==="reset"){if(i>=0)rows.splice(i,1);put();return{ok:true}}
+ if(b.pass!=="1234")return{ok:false,err:"bad password"};
+ if(b.a==="list")return{ok:true,rows};
+ if(b.a==="delete"){if(i>=0)rows.splice(i,1);put();return{ok:true}}
+ if(b.a==="clear"){rows=[];put();return{ok:true}}
+ return{ok:false}}
+
+function studentApp(){
+let me=null,qi=0,answers=[],alloc={study:3,social:3,rest:2,duty:2};
+const DEF=()=>({study:3,social:3,rest:2,duty:2});
+function fromRow(r){return{...r,answers:String(r.answers||"").split("").filter(Boolean),alloc:r.status==="done"?{study:+r.study,social:+r.social,rest:+r.rest,duty:+r.duty}:DEF()}}
+async function saveRow(){try{const r=await api({a:"save",row:{sid:me.sid,dept:me.dept,name:me.name,status:me.status,type:me.type||"",answers:(me.answers||[]).join(""),alloc:me.alloc||{},startedAt:me.startedAt,doneAt:me.doneAt}});return !!(r&&r.ok)}catch(e){return false}}
+function head(){const bar=h("div",{cls:"tabs"});
+ if(me){const rb=h("button",null,"重新開始");let armed=false;rb.addEventListener("click",async()=>{if(!armed){armed=true;rb.textContent="再按一次:確認清除";setTimeout(()=>{armed=false;rb.textContent="重新開始"},4000);return}
+  rb.disabled=true;try{await api({a:"reset",sid:me.sid})}catch(e){}me=null;answers=[];alloc=DEF();gen++;route()});bar.append(rb)}
+ return h("div",null,h("h1",null,"平行宇宙的我"),h("div",{cls:"sub"},"大一生存測驗 · 像平常聊天一樣回就好"),LOCAL?h("div",{cls:"note"},"🧪 示範模式:資料只存在這台瀏覽器"):null,bar)}
+function route(){if(!me)return loginView();if(me.status==="done")return resultView(me);answers=me.answers||[];qi=answers.length;qi<QS.length?quizView():allocView()}
+function loginView(){let sv={};try{sv=JSON.parse(localStorage.getItem("sel_me")||"{}")}catch(e){}
+ const d=h("input",{placeholder:"例如:資訊工程學系",maxlength:30,value:sv.dept||""}),s=h("input",{placeholder:"例如:41234567",maxlength:15,value:sv.sid||""}),n=h("input",{placeholder:"可以用暱稱",maxlength:20,value:sv.name||""}),m=h("div",{cls:"note"});
+ const go=h("button",{cls:"p",on:{click:async()=>{const v={dept:d.value.trim(),sid:s.value.trim(),name:n.value.trim()};
+  if(!v.dept||!v.sid||!v.name){m.textContent="三個欄位都要填喔。";return}
+  go.disabled=true;m.textContent="連線中…";
+  try{localStorage.setItem("sel_me",JSON.stringify(v))}catch(e){}
+  try{const r=await api({a:"get",sid:v.sid});
+   if(r.row){me=fromRow(r.row)}else{me={...v,status:"playing",answers:[],alloc:DEF(),startedAt:Date.now()};if(!(await saveRow()))throw 0}
+   route()}catch(e){m.textContent="連線失敗,請檢查網路後再試。";go.disabled=false}}}},"開始");
+mount(head(),h("div",{cls:"card"},h("h2",null,"🌈 嗨嗨,歡迎來到平行宇宙!"),h("p",null,"大一生活常常會遇到小岔路:幫還是不幫?去還是不去?累了要不要說?這個小測驗會用 6 段聊天情境,加上 1 個「能量分配」,看看平常的你會怎麼選~"),h("p",null,"我們把大家分成 4 種可愛的類型,看看你這次比較像哪一種:"),h("p",null,"🪨 穩穩錨定型:先顧好自己的節奏,再決定力氣放哪裡"),h("p",null,"🧭 關係探險型:為了人與機會,願意往前走一步"),h("p",null,"⚖️ 折衷調度型:最會找大家都過得去的平衡點"),h("p",null,"🏔️ 責任扛起型:先看見別人的需要,承諾放第一"),h("h2",null,"🎯 為什麼要做這個測驗?"),h("p",null,"想更了解大家在大一遇到人際、課業、休息與責任的拉扯時,習慣怎麼處理。老師會依照大家的狀況,設計更貼近你們的活動與討論。"),h("p",{cls:"note"},"✨ 沒有對錯、沒有分數,每種類型都有自己的厲害之處。放輕鬆,用平常聊天的口氣選就好囉!")),h("div",{cls:"card"},h("h2",null,"先認識一下你"),h("label",null,"系所"),d,h("label",null,"學號"),s,h("label",null,"姓名或暱稱"),n,h("p",{cls:"note"},"這份測驗不是成績。老師只會看到你是否完成與你的類型,用來設計更貼近大家的活動。若中途離開,用同一個學號登入就能接續。"),m,go))}
+let gen=0;
+function quizView(){const q=QS[qi],g=++gen;
+ const feed=h("div",{cls:"feed"}),reps=h("div",{cls:"replies"});
+ const top=h("div",{cls:"chead"},h("span",{cls:"bk"},"←"),h("div",{cls:"av"},q.c),h("div",{style:"flex:1"},h("b",null,q.n),h("div",{cls:"note"},q.sub)),h("span",{cls:"note"},`${qi+1}/${QS.length+1}`));
+ const inp=h("div",{cls:"inp"},h("span",{cls:"cam"},"📷"),h("span",{style:"flex:1"},"發送訊息⋯"),h("span",null,"🎤 🖼️ ➕"));
+ feed.append(h("div",{cls:"ts"},TM[qi]));
+ mount(head(),h("div",{cls:"story"},h("b",null,"📖 情境背景"),h("p",null,q.b),h("div",{cls:"note"},"請想像你就是故事裡的自己,用平常的口氣回覆。")),h("div",{cls:"chat"},top,feed,reps,inp));
+ const bot=()=>window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+ let i=0;
+ const row=(txt,last)=>h("div",{cls:"mrow"},last?h("div",{cls:"av sm"},q.c):h("div",{cls:"sp"}),h("div",{cls:"msg them"},txt));
+ const next=()=>{if(g!==gen)return;
+  if(i<q.m.length){const t=h("div",{cls:"mrow"},h("div",{cls:"sp"}),h("div",{cls:"msg them typing"},h("i"),h("i"),h("i")));feed.append(t);bot();
+   setTimeout(()=>{if(g!==gen)return;t.replaceWith(row(q.m[i],i===q.m.length-1));i++;bot();setTimeout(next,350)},800)}
+  else{shuf(q.o).forEach(([k,t])=>reps.append(h("button",{cls:"opt",on:{click:async()=>{
+    reps.replaceChildren();feed.append(h("div",{cls:"msg me"},t));bot();
+    answers=[...answers,k];me.answers=answers;saveRow();
+    setTimeout(()=>{if(g===gen)route()},900)}}},t)));
+   reps.append(h("p",{cls:"note"},"點選最像你平常會回的那句,沒有標準答案。"));bot()}};
+ setTimeout(next,300)}
+
+function allocView(){
+ const left=()=>10-Object.values(alloc).reduce((a,b)=>a+b,0);const info=h("p",{cls:"note"});const ok=h("button",{cls:"p"},"看我的結果");
+ const upd=()=>{info.textContent=`還剩 ${left()} 點需要分配`;ok.disabled=left()!==0};
+ const box=h("div",{cls:"card"},h("div",{cls:"sub"},`第 ${QS.length+1} / ${QS.length+1} 題`),h("div",{cls:"bar"},h("i",{style:"width:92%"})),h("p",null,"最後,朋友問你:「這週你有 10 點能量,不能存起來,你會怎麼分配?」"));
+ AL.forEach(([k,l])=>{const v=h("b",null,alloc[k]);box.append(h("div",{cls:"ctl"},h("span",null,l),h("input",{type:"range",min:0,max:10,value:alloc[k],on:{input:e=>{const oth=Object.keys(alloc).filter(x=>x!==k).reduce((a,x)=>a+alloc[x],0);alloc[k]=Math.min(+e.target.value,10-oth);e.target.value=alloc[k];v.textContent=alloc[k];upd()}}}),v))});
+ box.append(info,ok);upd();
+ ok.addEventListener("click",async()=>{ok.disabled=true;const t=calcType(answers);me={...me,alloc,type:t,status:"done",doneAt:Date.now()};
+  if(!(await saveRow())){ok.disabled=false;alert("儲存失敗,請確認網路後再按一次");return}route()});
+ mount(head(),box)}
+
+function resultView(r){const T=TYPES[r.type];const al=r.alloc||{};
+ const box=h("div",{cls:"card"},h("div",{style:"font-size:40px"},T.e),h("h2",null,"你這次是:"+T.n),h("p",null,T.d),
+  h("h2",null,"你的強項"),h("p",null,T.st),h("h2",null,"可能的盲點"),h("p",null,T.bl),h("h2",null,"本週小練習"),h("p",null,T.pr),h("h2",null,"想一想"),h("p",null,T.rq),
+  h("h2",null,"你這週的能量流向"));
+ AL.forEach(([k,l])=>box.append(h("div",{cls:"row"},h("span",null,l),h("div",{cls:"bar"},h("i",{style:`width:${(al[k]||0)*10}%`})),h("span",{style:"width:24px"},al[k]||0))));
+ box.append(h("p",{cls:"note"},"這不是診斷,只是這一次的你。換個時間或情境,結果可能不同,那也很正常。"));
+ mount(head(),box)}
+
+route();
+}
+function adminApp(){
+let pass="",rows=[],dept="",roster="";
+try{roster=localStorage.getItem("sel_roster")||""}catch(e){}
+const TOTAL=QS.length+1;
+async function load(){const r=await api({a:"list",pass});if(!r.ok)throw new Error(r.err||"fail");rows=r.rows}
+function title(){return h("div",null,h("h1",null,"老師後台"),h("div",{cls:"sub"},"平行宇宙的我 · 完成狀況與資料管理"),LOCAL?h("div",{cls:"note"},"🧪 示範模式:只看得到這台瀏覽器的資料,密碼 1234"):null)}
+function loginView(msg){
+ const p=h("input",{type:"password",placeholder:"老師密碼"}),m=h("div",{cls:"note"},msg||"");
+ const go=h("button",{cls:"p",on:{click:async()=>{pass=p.value;go.disabled=true;m.textContent="連線中…";
+  try{await load();draw()}catch(e){go.disabled=false;m.textContent="登入失敗:密碼錯誤,或 API_URL 設定有誤。"}}}},"進入後台");
+ p.addEventListener("keydown",e=>{if(e.key==="Enter")go.click()});
+ mount(title(),h("div",{cls:"card"},h("label",null,"密碼"),p,m,go))}
+async function refresh(){try{await load()}catch(e){alert("重新整理失敗")}draw()}
+async function delRow(r){if(!confirm(`確定刪除「${r.name}(${r.sid})」的資料?\n此動作無法復原。`))return;
+ try{const x=await api({a:"delete",pass,sid:r.sid});if(!x.ok)throw 0}catch(e){alert("刪除失敗");return}await refresh()}
+async function clearAll(){if(!confirm("要清空【所有學生】的資料嗎?"))return;if(!confirm("再確認一次:全部資料會被刪除,無法復原。"))return;
+ try{const x=await api({a:"clear",pass});if(!x.ok)throw 0}catch(e){alert("清空失敗");return}await refresh()}
+function exportXlsx(list){const head=["系所","學號","姓名","狀態","類型","作答數","學習成長","人際連結","休息照顧","責任承諾","開始時間","完成時間"];
+ const aoa=[head,...list.map(r=>[r.dept,r.sid,r.name,r.status==="done"?"已完成":"進行中",r.type?TYPES[r.type].n:"",r.progress,r.study,r.social,r.rest,r.duty,r.startedAt,r.doneAt])];
+ const ws=XLSX.utils.aoa_to_sheet(aoa),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"results");XLSX.writeFile(wb,"sel-results.xlsx")}
+function draw(){
+ const ds=[...new Set(rows.map(r=>r.dept))].sort();
+ const list=rows.filter(r=>!dept||r.dept===dept).sort((a,b)=>(a.dept+a.sid).localeCompare(b.dept+b.sid));
+ const done=list.filter(r=>r.status==="done").length,play=list.length-done;
+ const ids=roster.split(/\n/).map(x=>x.trim().split(/[\s,，]+/)[0]).filter(Boolean);
+ const doneIds=new Set(rows.filter(r=>r.status==="done").map(r=>String(r.sid))),started=new Set(rows.map(r=>String(r.sid)));
+ const miss=ids.filter(i=>!doneIds.has(i));
+ const cnt={S:0,R:0,B:0,T:0};list.forEach(r=>{if(r.type&&cnt[r.type]!==undefined)cnt[r.type]++});
+ const sel=h("select",{on:{change:e=>{dept=e.target.value;draw()}}},h("option",{value:""},"全部系所"),...ds.map(x=>h("option",{value:x},x)));sel.value=dept;
+ const ta=h("textarea",{rows:4,placeholder:"貼上全班學號,一行一個(可選)"});ta.value=roster;
+ const tb=h("table",null,h("thead",null,h("tr",null,...["狀態","系所","學號","姓名","類型","進度",""].map(x=>h("th",null,x)))),
+  h("tbody",null,...list.map(r=>h("tr",null,
+   h("td",null,h("span",{cls:"chip "+(r.status==="done"?"ok":"")},r.status==="done"?"已完成":"進行中")),h("td",null,r.dept),h("td",null,r.sid),h("td",null,r.name),
+   h("td",null,r.type&&TYPES[r.type]?TYPES[r.type].n:"—"),h("td",null,r.status==="done"?"完成":`${r.progress||0}/${TOTAL}`),
+   h("td",null,h("button",{cls:"sm del",on:{click:()=>delRow(r)}},"刪除"))))));
+ const tools=h("div",{cls:"ctl"},
+  h("button",{on:{click:refresh}},"重新整理"),h("button",{on:{click:()=>exportXlsx(list)}},"匯出 Excel(.xlsx)"));
+ if(/^https:/.test(SHEET_URL))tools.append(h("button",{on:{click:()=>window.open(SHEET_URL,"_blank")}},"開啟試算表"));
+ mount(title(),
+  h("div",{cls:"card"},h("div",{cls:"stats"},h("div",null,h("b",null,done),"已完成"),h("div",null,h("b",null,play),"進行中"),h("div",null,h("b",null,ids.length?miss.length:"—"),"名單未完成")),h("label",null,"篩選系所"),sel,tools),
+  h("div",{cls:"card"},h("h2",null,"類型分布"),...Object.keys(cnt).map(k=>h("div",{cls:"row"},h("span",null,TYPES[k].n.slice(0,2)),h("div",{cls:"bar"},h("i",{style:`width:${done?cnt[k]/done*100:0}%`})),h("span",{style:"width:24px"},cnt[k])))),
+  h("div",{cls:"card"},h("h2",null,"名單核對"),ta,h("div",{cls:"ctl"},h("button",{on:{click:()=>{roster=ta.value;try{localStorage.setItem("sel_roster",roster)}catch(e){}draw()}}},"儲存名單")),
+   ids.length?h("p",null,"尚未完成:"+(miss.length?miss.map(i=>i+(started.has(i)?"(進行中)":"(未開始)")).join("、"):"全部完成 🎉")):h("p",{cls:"note"},"名單只存在這台瀏覽器,貼上後這裡會列出誰還沒完成。")),
+  h("div",{cls:"card"},h("h2",null,"學生一覽"),h("div",{cls:"scroll"},tb),list.length?"":h("p",{cls:"note"},"目前沒有資料。")),
+  h("div",{cls:"card"},h("h2",null,"危險區"),h("p",{cls:"note"},"清空後所有學生資料都會被刪除。"),h("button",{cls:"danger",on:{click:clearAll}},"清空全部資料")))}
+
+loginView();
+}
+// 學生:網址直接開啟;老師後台:網址後面加 #admin
+window.addEventListener("hashchange",()=>location.reload());
+location.hash==="#admin"?adminApp():studentApp();
+</script>
+</body></html>
